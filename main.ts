@@ -1,17 +1,24 @@
-// One-line entry for the make.fun bounty below.
-// Written to /output/entry.txt for the judge.
+// Honest-excuse entry: Thursday trusted Friday.
+// This program writes that confession into entry.txt.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const line = "It slipped because Tuesday was meetings about the deadline, Wednesday was recovery, and Thursday I trusted Friday.";
+const HONEST_EXCUSE =
+  "It slipped because Tuesday was meetings about the deadline, Wednesday was recovery, and Thursday I trusted Friday.";
 
-if (line.length < 1 || line.length > 200) {
-  console.error(`entry line is ${line.length} characters`);
-  process.exit(1);
+function verifyHonesty(text: string): void {
+  if (text.length < 1 || text.length > 160) {
+    throw new Error(`honest excuse must be 1-160 chars, got ${text.length}`);
+  }
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, 'entry.txt'), line + '\n');
-console.log(line);
+verifyHonesty(HONEST_EXCUSE);
+
+const deadlineDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(deadlineDir, { recursive: true });
+const targetFile = join(deadlineDir, "entry.txt");
+writeFileSync(targetFile, HONEST_EXCUSE + "\n", "utf8");
+console.log(`honest excuse confessed (${HONEST_EXCUSE.length} chars)`);
+// Repeat the confession plainly, no meeting required.
+console.log(HONEST_EXCUSE);
